@@ -1,5 +1,5 @@
-"""Values not suitable for text (the crawler's formats.values.textual) on real
-EM fixtures; one test per kind, with made-up values, in the crawler's tests/test_values.py."""
+"""Values not suitable for text (modama_formats.formats.values.textual) on real
+EM fixtures; one test per kind, with made-up values, in modama-formats' tests/test_values.py."""
 
 import os
 

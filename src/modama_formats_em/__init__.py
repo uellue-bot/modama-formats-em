@@ -1,8 +1,8 @@
-"""Electron microscopy formats for the modama crawler, as the collection `em`.
+"""Electron microscopy formats for modama-formats, as the collection `em`.
 
 Each format lives in a subpackage with its MIME rules, fixtures and tests, and
-defines the part of the collection it contributes; the crawler's pytest plugin
-tests each part on its own (formats/TEMPLATE.md).
+defines the part of the collection it contributes; the pytest plugin of
+modama-formats tests each part on its own (its formats/TEMPLATE.md).
 """
 
 from modama_formats.formats import Collection
