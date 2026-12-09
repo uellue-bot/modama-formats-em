@@ -6,8 +6,8 @@ Run with -s to see each description, its subjects and the bytes the extractor re
 import os
 import time
 
-from modama_crawler.testing import bytes_read, recognise
-from modama_crawler.walk import walk
+from modama_formats.testing import bytes_read, recognise
+from modama_formats.walk import walk
 
 from modama_formats_em.testing import described
 

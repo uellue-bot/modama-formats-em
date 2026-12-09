@@ -10,11 +10,11 @@ import zipfile
 from copy import deepcopy
 
 import pytest
-from modama_crawler import extraction
-from modama_crawler.formats import Dataset, Extracted
-from modama_crawler.records import description
-from modama_crawler.testing import recognise
-from modama_crawler.walk import walk
+from modama_formats import extraction
+from modama_formats.formats import Dataset, Extracted
+from modama_formats.records import description
+from modama_formats.testing import recognise
+from modama_formats.walk import walk
 
 from modama_formats_em import dm
 from modama_formats_em.dm import first_image, kept, parsed, version
@@ -165,7 +165,7 @@ def test_a_compressed_workspace_that_cannot_be_read(
     collection_tests, tmp_path, monkeypatch
 ):
     # As for .dmw (code review finding 1): it keeps its type, the other stands
-    from modama_crawler import files
+    from modama_formats import files
 
     tree = collection_tests.materialise("compressed_workspace", tmp_path)
     (tree / "broken.dmwx").write_text("hello\n")
@@ -188,7 +188,7 @@ def test_a_compressed_workspace_that_cannot_be_read(
 
 def test_a_dmw_file_that_cannot_be_read(collection_tests, tmp_path, monkeypatch):
     # Code review finding 1: one unreadable .dmw keeps its type, and the other's dataset stands
-    from modama_crawler import files
+    from modama_formats import files
 
     tree = collection_tests.materialise("workspace", tmp_path)
     (tree / "broken.dmw").write_text("hello\n")

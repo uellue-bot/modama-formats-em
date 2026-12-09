@@ -3,7 +3,7 @@
 import shutil
 from pathlib import Path
 
-from modama_crawler.walk import walk
+from modama_formats.walk import walk
 
 import modama_formats_em
 

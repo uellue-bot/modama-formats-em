@@ -1,24 +1,22 @@
-"""The crawler's format selection with this collection (spec format-selection,
+"""Format selection with this collection (spec format-selection,
 "A collection switched off as a whole"), run as a subprocess like a user would."""
 
+import json
 import subprocess
 import sys
 
-from lxml import etree
-
 from .. import cheat
-
-DC = "{http://purl.org/dc/elements/1.1/}"
 
 
 def formats(*args) -> list[str]:
+    """The types of the records, sorted."""
     run = subprocess.run(
-        [sys.executable, "-m", "modama_crawler", "records", *args],
+        [sys.executable, "-m", "modama_formats", "records", "--jsonl", *args],
         check=True,
         capture_output=True,
         timeout=120,
     )
-    return sorted(e.text for e in etree.fromstring(run.stdout).iter(f"{DC}format"))
+    return sorted(json.loads(line)["type"] for line in run.stdout.splitlines())
 
 
 def test_a_collection_switched_off_as_a_whole(tmp_path):

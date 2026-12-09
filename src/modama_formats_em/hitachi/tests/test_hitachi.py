@@ -10,10 +10,10 @@ import sys
 from pathlib import Path
 from unittest import mock
 
-from modama_crawler import files, records
-from modama_crawler.formats import Directory
-from modama_crawler.testing import bytes_read
-from modama_crawler.walk import walk
+from modama_formats import files, records
+from modama_formats.formats import Directory
+from modama_formats.testing import bytes_read
+from modama_formats.walk import walk
 from modama_formats_common import image, text
 from modama_formats_common.image.tests.generate import hitachi_lines, hitachi_tif
 
@@ -236,9 +236,10 @@ def test_the_header_as_written(collection_tests, tmp_path):
     assert "InstrumentName=HF3300\n" in values["text"]
     assert "SemImageFile.Instrument name" in values["original_metadata"]
     assert "SemImageFile.InstrumentName" not in values["original_metadata"]
-    # The record's second description is the text
+    # What people read of the record after its description line is the text
+    assert records.readable(pair.dataset)[1] == expected
     names = records.format_names(collection_tests.collection.formats)
-    assert records.dc_metadata(pair.dataset, names)["description"][1] == expected
+    assert records.record(pair.dataset, names)["text"] == expected
 
 
 def test_a_line_that_may_hold_a_credential(tmp_path):

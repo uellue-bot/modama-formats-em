@@ -12,7 +12,7 @@ are the TIFF's, as the image area gives them, and its `.txt` is shown as written
 from collections.abc import Iterable
 from pathlib import Path, PurePosixPath
 
-from modama_crawler.formats import Collection, Dataset, Directory, Extracted, Format
+from modama_formats.formats import Collection, Dataset, Directory, Extracted, Format
 
 # At the top, so that an installation without modama-formats-common fails when the
 # collection loads, not at each pair's extraction (review of em-hitachi, N3); the

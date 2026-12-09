@@ -22,7 +22,7 @@ from fnmatch import fnmatchcase
 from pathlib import Path
 from typing import BinaryIO
 
-from modama_crawler.formats import (
+from modama_formats.formats import (
     Collection,
     Dataset,
     Directory,
@@ -30,7 +30,7 @@ from modama_crawler.formats import (
     Extracted,
     Format,
 )
-from modama_crawler.formats.values import textual
+from modama_formats.formats.values import textual
 
 HERE = Path(__file__).parent
 # Python sizes a file's buffer from st_blksize, 1 MiB on NFS: every seek in the tag

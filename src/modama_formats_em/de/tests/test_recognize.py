@@ -2,9 +2,9 @@
 
 import time
 
-from modama_crawler import files
-from modama_crawler.formats import SLOW, Directory, Entry, run_post
-from modama_crawler.testing import recognise
+from modama_formats import files
+from modama_formats.formats import SLOW, Directory, Entry, run_post
+from modama_formats.testing import recognise
 
 from modama_formats_em.de import INFO
 from modama_formats_em.testing import claimed_first, stale

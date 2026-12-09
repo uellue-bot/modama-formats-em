@@ -3,16 +3,17 @@
 Run with -s to see each description, its subjects and the bytes the extractor read.
 """
 
+import json
 import subprocess
 import sys
 from types import SimpleNamespace
 
 import pytest
-from modama_crawler import extraction
-from modama_crawler.formats import Dataset
-from modama_crawler.records import description
-from modama_crawler.testing import recognise
-from modama_crawler.walk import walk
+from modama_formats import extraction
+from modama_formats.formats import Dataset
+from modama_formats.records import description
+from modama_formats.testing import recognise
+from modama_formats.walk import walk
 
 from modama_formats_em import k2is
 from modama_formats_em.testing import claimed_first, described, stale
@@ -142,19 +143,21 @@ def test_records_comments_a_single_file_whose_name_type_was_dropped(tmp_path):
     # typed, with the em collection enabled (common/text would claim the text file)
     (tmp_path / "notes.gtg").write_text("hello\n")
     run = subprocess.run(
-        [sys.executable, "-m", "modama_crawler", "records", "--verbose"]
+        [sys.executable, "-m", "modama_formats", "records", "--verbose", "--jsonl"]
         + ["--select", "em", str(tmp_path)],
         capture_output=True,
         check=True,
         timeout=120,
     )
-    out = run.stdout.decode()
-    comment = (
-        "<!-- /notes.gtg: text/plain, basis: single file; "
-        "em/k2is: not application/x.dm-gtg, no DM header -->"
-    )
-    assert out.split(comment, 1)[1].lstrip().startswith("<record>")
-    assert "<!-- 1 records (1 single files by type), 0 warnings, 0 skipped; " in out
+    out = [json.loads(line) for line in run.stdout.splitlines()]
+    note = {
+        "note": "/notes.gtg: text/plain, basis: single file; "
+        "em/k2is: not application/x.dm-gtg, no DM header"
+    }
+    # The note, then the record it concerns, then the counts
+    assert out[0] == note
+    assert out[1]["path"] == "/notes.gtg"
+    assert out[2]["note"].startswith("1 records (1 single files by type), 0 warnings, 0 skipped; ")
 
 
 @pytest.mark.parametrize("module", ["format's read", "new type's detection"])
@@ -163,7 +166,7 @@ def test_a_lone_tag_file_that_cannot_be_read(
 ):
     # Code review finding 1: a stray notes.gtg that cannot be read (stale handle, or
     # moved away after the listing) keeps its type, and the capture next to it stands
-    from modama_crawler import files, mime
+    from modama_formats import files, mime
 
     tree = collection_tests.materialise("capture52", tmp_path)
     (tree / "notes.gtg").write_text("hello\n")

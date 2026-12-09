@@ -7,8 +7,8 @@ import logging
 import os
 import shutil
 
-from modama_crawler.testing import bytes_read
-from modama_crawler.walk import walk
+from modama_formats.testing import bytes_read
+from modama_formats.walk import walk
 
 from modama_formats_em.testing import described, recorded_reads
 

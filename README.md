@@ -1,6 +1,6 @@
 # modama-formats-em
 
-Electron microscopy formats for the modama crawler (`python/crawler/`), as the format collection `em`. Install it next to the crawler and the crawler finds it through the entry point group `modama.formats`; its format ids start with `em/`.
+Electron microscopy formats for [modama-formats](https://github.com/modama-rdm/modama-formats), as the format collection `em`. Install it next to modama-formats, which finds it through the entry point group `modama.formats`; its format ids start with `em/`. Try it with `modama-formats records <path> | less`.
 
 | Format | Recognised as | Extracted |
 |---|---|---|
@@ -23,23 +23,21 @@ An extractor shows what the file or its reader (the format driver, for example R
 
 **What the file says comes first** (@weber, 2026-11-12, decision 230). For every format read through RosettaSciIO, the values are its `original_metadata` first: complete, as the instrument wrote it, minus GUI settings (window, page and display settings) and large arrays. The mapped metadata (HyperSpy's standard names) is kept as a second, labelled section, for comparing across formats; its conversions are RosettaSciIO's, shown as such, and where it disagrees with the original, the original wins and the difference goes to the RosettaSciIO list in `python/crawler/BACKLOG.md`. Getting the meaning of metadata right across vendors, reliably, is a big project of its own and out of scope here: the record represents to the user what is in the file, without editorializing, and the user makes their own sense of it. Open (decision 231): whether the summary line, today a few chosen tags, stays, or the record shows the tags as `name: value` just as they are found in the file. Files bring tags nobody has seen before, so what is kept is every tag minus a skip list, never a list of wanted tags (@weber, 2026-11-12: "we don't keep a positive list, but a negative 'skip these' list"); the summary line's few chosen tags are the only positive list.
 
-**Not suitable for text** (@weber, 2026-11-12): a value too large or binary is left out, by one check for every format of every collection, the crawler's `modama_crawler.formats.values.textual(value) -> bool`: lists and arrays of more than 16 items (`MAX_ITEMS`; the longest list of values about the data in RosettaSciIO's DM test files has 4, the shortest blob or array 60), strings of more than 1,000 characters (`MAX_CHARS`; the longest seen has 115) or with control characters other than tab and line ends, bytes, NumPy arrays that are not numbers, and RosettaSciIO's marker of an array it did not read. The DM part's skip list (`dm.skipped`) uses it, for DM images, K2IS and workspaces alike, and so do Merlin and EMPAD; everything it does not name is kept, a tag never seen before too.
+**Not suitable for text** (@weber, 2026-11-12): a value too large or binary is left out, by one check for every format of every collection, the crawler's `modama_formats.formats.values.textual(value) -> bool`: lists and arrays of more than 16 items (`MAX_ITEMS`; the longest list of values about the data in RosettaSciIO's DM test files has 4, the shortest blob or array 60), strings of more than 1,000 characters (`MAX_CHARS`; the longest seen has 115) or with control characters other than tab and line ends, bytes, NumPy arrays that are not numbers, and RosettaSciIO's marker of an array it did not read. The DM part's skip list (`dm.skipped`) uses it, for DM images, K2IS and workspaces alike, and so do Merlin and EMPAD; everything it does not name is kept, a tag never seen before too.
 
 ## Setup and tests
 
 ```bash
-uv pip install --python ~/.venv/bin/python -e "python/crawler[test]" -e python/modama-formats-common -e python/modama-formats-em
-cd python/modama-formats-em && pytest src
-TZ=Europe/Berlin pytest src                       # once more in another time zone: dates as the file writes them
-pytest --basetemp /var/tmp/em/pytest src          # temporary files on disk, not in the shared /tmp
+# Python 3.14; modama-formats and its common formats from their repository
+pip install -e "path/to/modama-formats[test]" -e path/to/modama-formats/common -e ".[test]"
+pytest -p pytester src
+TZ=Europe/Berlin pytest -p pytester src           # once more in another time zone: dates as the file writes them
 ```
 
-About 25 s and 130 MB of temporary files. The crawler's README has every suite and how
-to run them side by side with other coding agents (`python/crawler/README.md`,
-"Running tests").
+About 20 s. Each format is a subpackage of `src/modama_formats_em/` with its MIME rules, fixtures and tests, written as modama-formats' `src/modama_formats/formats/TEMPLATE.md` describes; its pytest plugin runs them. Real files as fixtures are added only with agreement on each file.
 
-Each format is a subpackage of `src/modama_formats_em/` with its MIME rules, fixtures and tests, written as `python/crawler/src/modama_crawler/formats/TEMPLATE.md` describes; the crawler's pytest plugin runs them. Real files as fixtures are added only with agreement on each file.
+## Licences
 
-## Licence
-
-MIT (`LICENSE`).
+- **This package's code:** MIT (`LICENSE`).
+- **RosettaSciIO**, which the DM, K2IS, Merlin, block file and Direct Electron formats read with, is a dependency, not part of this package. Its licence is GPL-3.0-or-later today (`COPYING.rosettasciio`, the text of that licence); RosettaSciIO is in the process of relicensing to BSD.
+- **Test files** taken from other projects keep their licence, stated in `LICENSE.fixtures` or a `LICENSE` beside them and in each fixture's record (`fixtures.toml`). Those from RosettaSciIO (`empad/tests/rsciio/`, and those named so in `fixtures.toml`) are under RosettaSciIO's licence and attributed to the HyperSpy developers; those from EMPIAR and EMDB are CC0; the K2 IS capture comes from LiberTEM's test data with its owner's agreement, and one MRC file from mrcfile's test data; the rest are MIT.

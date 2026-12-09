@@ -13,7 +13,7 @@ without sector files is checked for a DM header (decisions 172, 183).
 from collections.abc import Iterable
 from pathlib import Path
 
-from modama_crawler.formats import Collection, Dataset, Directory, Extracted, Format
+from modama_formats.formats import Collection, Dataset, Directory, Extracted, Format
 
 from ..dm import at, header, headline, kept, parsed, terms, version
 

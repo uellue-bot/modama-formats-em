@@ -6,8 +6,8 @@ import resource
 from pathlib import Path
 
 import numpy as np
-from modama_crawler.testing import bytes_read, recognise
-from modama_crawler.walk import walk
+from modama_formats.testing import bytes_read, recognise
+from modama_formats.walk import walk
 
 from modama_formats_em.mrc import HEADER_BYTES
 from modama_formats_em.testing import claimed_first

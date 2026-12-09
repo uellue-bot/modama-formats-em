@@ -8,7 +8,7 @@ from datetime import datetime
 from pathlib import Path, PurePosixPath
 
 import defusedxml.ElementTree as ET
-from modama_crawler.formats import (
+from modama_formats.formats import (
     BudgetExceeded,
     Collection,
     Dataset,
@@ -16,7 +16,7 @@ from modama_crawler.formats import (
     Extracted,
     Format,
 )
-from modama_crawler.formats.values import textual
+from modama_formats.formats.values import textual
 
 log = logging.getLogger(__name__)
 HERE = Path(__file__).parent

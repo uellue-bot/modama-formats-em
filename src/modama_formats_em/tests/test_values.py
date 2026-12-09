@@ -3,7 +3,7 @@ EM fixtures; one test per kind, with made-up values, in the crawler's tests/test
 
 import os
 
-from modama_crawler.formats.values import textual
+from modama_formats.formats.values import textual
 
 from modama_formats_em.dm import first_image, parsed
 

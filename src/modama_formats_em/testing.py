@@ -9,16 +9,16 @@ from functools import partial
 from pathlib import Path
 from unittest import mock
 
-from modama_crawler.formats import DIRECTORY, Collection, Dataset, Extraction, Format
-from modama_crawler.records import description, format_names, subjects
-from modama_crawler.testing import CollectionTests, bytes_read
-from modama_crawler.walk import walk
+from modama_formats.formats import DIRECTORY, Collection, Dataset, Extraction, Format
+from modama_formats.records import description, format_names, subjects
+from modama_formats.testing import CollectionTests, bytes_read
+from modama_formats.walk import walk
 
 
 def stale(name: str, real=open):
     """An open() that fails for files of that name, as on a stale NFS handle, for
     monkeypatching a module's open; with `real=files.regular`, for monkeypatching
-    `modama_crawler.files.regular`, through which a format's `d.read` opens."""
+    `modama_formats.files.regular`, through which a format's `d.read` opens."""
 
     def fake(path, *args, **kwargs):
         if os.path.basename(path) == name:
@@ -77,7 +77,7 @@ class Described:
     dataset: Dataset
     description: str
     subjects: list[str]
-    bytes_read: int  # by the extractor (modama_crawler.testing.bytes_read)
+    bytes_read: int  # by the extractor (modama_formats.testing.bytes_read)
     reads: dict[str, list[int]]  # by the extractor: file -> size of each read
 
 

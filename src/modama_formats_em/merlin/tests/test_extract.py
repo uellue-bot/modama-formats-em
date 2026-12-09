@@ -4,8 +4,8 @@ Run with -s to see each description, its subjects and the bytes the extractor re
 """
 
 import pytest
-from modama_crawler.testing import recognise
-from modama_crawler.walk import walk
+from modama_formats.testing import recognise
+from modama_formats.walk import walk
 
 from modama_formats_em.merlin import MAX_HEADER
 from modama_formats_em.testing import claimed_first, described

@@ -15,8 +15,8 @@ from collections.abc import Iterable
 from pathlib import Path
 
 import numpy as np
-from modama_crawler.formats import Collection, Dataset, Directory, Extracted, Format
-from modama_crawler.formats.values import credential, textual
+from modama_formats.formats import Collection, Dataset, Directory, Extracted, Format
+from modama_formats.formats.values import credential, textual
 
 log = logging.getLogger(__name__)
 HERE = Path(__file__).parent

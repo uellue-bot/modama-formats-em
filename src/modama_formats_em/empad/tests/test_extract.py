@@ -1,6 +1,6 @@
 """EMPAD extraction (spec formats/empad, "EMPAD metadata is extracted from the header", "Every element and attribute is kept")."""
 
-from modama_crawler.walk import walk
+from modama_formats.walk import walk
 
 from modama_formats_em.testing import claimed_first, described
 
